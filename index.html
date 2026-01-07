@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zubeyr's JavaScript Learning Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e, #0d47a1);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #e3f2fd;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #bbdefb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(187, 222, 251, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(187, 222, 251, 0.4);
+        }
+        
+        .nav-btn.active {
+            background: rgba(33, 150, 243, 0.7);
+            border-color: #2196f3;
+        }
+        
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #bbdefb;
+            text-align: center;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 10px;
+        }
+        
+        .chapter-title {
+            background: rgba(33, 150, 243, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.5rem;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .concept-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 3px solid #bbdefb;
+        }
+        
+        .concept-title {
+            color: #e3f2fd;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .code-box {
+            background: #0d1b2a;
+            color: #bbdefb;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .result-box {
+            background: #0d3b0d;
+            color: #a5e0a5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            min-height: 60px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        
+        .btn-run {
+            background: linear-gradient(to right, #2196f3, #1976d2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 15px auto;
+            box-shadow: 0 4px 10px rgba(33, 150, 243, 0.5);
+        }
+        
+        .btn-run:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(33, 150, 243, 0.7);
+        }
+        
+        .btn-run:active {
+            transform: scale(0.98);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #bbdefb;
+            margin: 0 auto 20px;
+            background: #bbdefb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: #1976d2;
+        }
+        
+        .info-list {
+            text-align: left;
+            padding: 15px;
+        }
+        
+        .info-list li {
+            margin: 12px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .info-list li:before {
+            content: "•";
+            color: #bbdefb;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .form-group {
+            margin: 15px 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #bbdefb;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(to right, #4caf50, #2e7d32);
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-submit:hover {
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.5);
+        }
+        
+        .message-box {
+            background: rgba(33, 150, 243, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Zubeyr's JavaScript Learning Hub</h1>
+            <p>Mastering JavaScript Concepts Step by Step</p>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-section="home">Home</button>
+                <button class="nav-btn" data-section="about">About</button>
+                <button class="nav-btn" data-section="services">Services (Ch 7-9)</button>
+                <button class="nav-btn" data-section="contact">Contact</button>
+            </div>
+        </header>
+        
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <h2>Welcome to JavaScript Learning Hub</h2>
+            <div class="message-box">
+                <p>Here you'll learn essential JavaScript concepts through interactive examples. This platform covers:</p>
+                <ul style="margin-top: 15px; padding-left: 20px;">
+                    <li>JavaScript Objects & JSON (Chapter 7)</li>
+                    <li>DOM Manipulation (Chapter 8)</li>
+                    <li>Events & Event Handling (Chapter 9)</li>
+                </ul>
+                <p style="margin-top: 15px;">Click on the Services tab to explore each concept with runnable code examples!</p>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="content-section">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="profile-card">
+                    <div class="profile-img">👨‍💻</div>
+                    <h3>Zubeyr</h3>
+                    <p>Web Developer & JavaScript Enthusiast</p>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>My Information</h3>
+                    <ul class="info-list">
+                        <li><strong>Name:</strong> Zubeyr</li>
+                        <li><strong>Role:</strong> Web Developer</li>
+                        <li><strong>Location:</strong> Karaan, Somalia</li>
+                        <li><strong>Specialties:</strong> HTML, CSS, JavaScript</li>
+                        <li><strong>Projects:</strong> Interactive Web Applications</li>
+                        <li><strong>Learning Focus:</strong> Advanced JavaScript Concepts</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Services Section -->
+        <section id="services" class="content-section">
+            <h2>JavaScript Concepts Explorer</h2>
+            
+            <div class="chapter-title">Chapter 7: JavaScript Objects & JSON</div>
+            
+            <div class="concept-card">
+                <div class="concept-title">Object Creation Methods</div>
+                
+                <div class="code-box">
+                    <script src="main.js">
+// 1. Object Literal Notation
+const player1 = {
+  name: "Faker",
+  ID: "Faker"
+  game: "League of Legends",
+  role: "Mid"
+};
+
+// 2. Constructor Function
+function Player(name, ID, game, role) {
+  this.name = name;
+  this.name = ID;
+  this.game = game;
+  this.role = role;
+}
+const player2 = new Player("s1mple", "CS:GO", "AWP");
+
+// 3. ES6 Class Syntax
+class Gamer {
+  constructor(name, ID, game, role) {
+    this.name = name;
+    this.name = ID;
+    this.game = game;
+    this.role = role;
+  }
+}
+const player3 = new Gamer("TenZ", "Valorant", "Duelist");
+                </div>
+                
+                <button class="btn-run" id="objCreateBtn">Run Object Creation Examples</button>
+                <div class="result-box" id="objCreateResult">Results will appear here</div>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-title">Accessing & Modifying Objects</div>
+                
+                <div class="code-box">
+const player = { name: "Zubeyrc5240059", ID:  "c5240059", game: "JavaScript", role: "Developer" };
+
+// Dot Notation
+console.log(player.name); // "Zubeyrc5240059"
+
+// Dot Notation
+console.log(player.ID); // "c5240059"
+
+// Bracket Notation
+console.log(player["game"]); // "JavaScript"
+
+// Adding Properties
+player.country = "Somalia";
+
+// Modifying Properties
+player.role = "Senior Developer";
+
+// Adding Methods
+player.introduce = function() {
+  return `Hi, I'm ${this.name} from ${this.country}`;
+};
+                </div>
+                
+                <button class="btn-run" id="objAccessBtn">Run Access/Modify Examples</button>
+                <div class="result-box" id="objAccessResult">Results will appear here</div>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-title">Object Iteration & Methods</div>
+                
+                <div class="code-box">
+const tournament = {
+  name: "The International",
+  ID: "c5240059",
+  game: "Dota 2",
+  year: 2026,
+  teams: 18
+};
+
+// for...in loop
+for (let key in tournament) {
+  console.log(`${key}: ${tournament[key]}`);
+}
+
+// Object.keys()
+console.log(Object.keys(tournament));
+
+// Object.values()
+console.log(Object.values(tournament));
+
+// Object.entries()
+console.log(Object.entries(tournament));
+                </div>
+                
+                <button class="btn-run" id="objIterateBtn">Run Iteration Examples</button>
+                <div class="result-box" id="objIterateResult">Results will appear here</div>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-title">JSON Conversion</div>
+                
+                <div class="code-box">
+const player = { name: "Zubeyr c5240059", ID: "c5240059" game: "JavaScript", country: "Somalia" };
+
+// Convert to JSON string
+const jsonString = JSON.stringify(player);
+
+// Convert back to JavaScript object
+const parsedPlayer = JSON.parse(jsonString);
+
+// Pretty printing with spacing
+const prettyJson = JSON.stringify(player, null, 2);
+                </div>
+                
+                <button class="btn-run" id="jsonBtn">Run JSON Examples</button>
+                <div class="result-box" id="jsonResult">Results will appear here</div>
+            </div>
+            
+            <div class="chapter-title">Chapter 8: DOM Manipulation</div>
+            
+            <div class="concept-card">
+                <div class="concept-title">Selecting DOM Elements</div>
+                
+                <div class="code-box">
+// Get element by ID
+const header = document.getElementById("main-header");
+
+// Get elements by class name
+const cards = document.getElementsByClassName("card");
+
+// Get elements by tag name
+const buttons = document.getElementsByTagName("button");
+
+// QuerySelector (first match)
+const firstBtn = document.querySelector(".nav-btn");
+
+// QuerySelectorAll (all matches)
+const allBtns = document.querySelectorAll(".nav-btn");
+                </div>
+                
+                <button class="btn-run" id="domSelectBtn">Run DOM Selection Examples</button>
+                <div class="result-box" id="domSelectResult">Results will appear here (check console)</div>
+            </div>
+            
+            <div class="chapter-title">Chapter 9: Events & Event Handling</div>
+            
+            <div class="concept-card">
+                <div class="concept-title">Event Handling Examples</div>
+                
+                <div class="code-box">
+// Event Listeners
+document.getElementById("demo-btn").addEventListener("click", function() {
+  console.log("Button clicked!");
+});
+
+// Form Events
+document.getElementById("email-input").addEventListener("input", function(e) {
+  console.log("Input value:", e.target.value);
+});
+
+// Keyboard Events
+document.addEventListener("keydown", function(e) {
+  console.log("Key pressed:", e.key);
+});
+
+// Mouse Events
+document.getElementById("hover-area").addEventListener("mouseenter", function() {
+  console.log("Mouse entered!");
+});
+
+// Event Delegation
+document.getElementById("button-container").addEventListener("click", function(e) {
+  if (e.target.classList.contains("dynamic-btn")) {
+    console.log("Dynamic button clicked!");
+  }
+});
+
+// Window Events
+window.addEventListener("resize", function() {
+  console.log("Window resized to:", window.innerWidth);
+});
+                </div>
+                
+                <button class="btn-run" id="eventBtn">Run Event Examples</button>
+                <div class="result-box" id="eventResult">Results will appear in console</div>
+            </div>
+            
+            <div class="concept-card">
+                <div class="concept-title">Run All Examples</div>
+                <p>Execute all JavaScript examples from Chapters 7-9 with one click:</p>
+                <button class="btn-run" id="runAllBtn">Run All Examples</button>
+                <div class="result-box" id="runAllResult">Results will appear here</div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <h2>Contact Me</h2>
+            <div class="message-box">
+                <p>Hello Zubeyr! 👋</p>
+                <p>Thank you for creating this amazing JavaScript learning platform! I'd like to share some feedback:</p>
+            </div>
+            
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="Type your message here..."></textarea>
+                </div>
+                
+                <button class="btn-run btn-submit" id="submitBtn">Send Message</button>
+            </div>
+            
+            <div class="result-box" id="contactResult" style="display: none;"></div>
+        </section>
+        
+        <footer>
+            <p>Zubeyr's JavaScript Learning Hub &copy; 2026 | Web Developer from Karaan, Somalia</p>
+        </footer>
+    </div>
+
+    
+        // Navigation functionality
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+                
+                button.classList.add('active');
+                const sectionId = button.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+        
+        // Chapter 7: Object Creation
+        document.getElementById('objCreateBtn').addEventListener('click', () => {
+            // 1. Object Literal
+            const player1 = {
+                name: "Faker",
+                game: "League of Legends",
+                role: "Mid"
+            };
+            
+            // 2. Constructor Function
+            function Player(name, game, role) {
+                this.name = name;
+                this.game = game;
+                this.role = role;
+            }
+            const player2 = new Player("s1mple", "CS:GO", "AWP");
+            
+            // 3. ES6 Class
+            class Gamer {
+                constructor(name, game, role) {
+                    this.name = name;
+                    this.game = game;
+                    this.role = role;
+                }
+            }
+            const player3 = new Gamer("TenZ", "Valorant", "Duelist");
+            
+            let result = "Object Creation Examples:\n\n";
+            result += "1. Object Literal:\n";
+            result += `   Name: ${player1.name}, Game: ${player1.game}, Role: ${player1.role}\n\n`;
+            result += "2. Constructor Function:\n";
+            result += `   Name: ${player2.name}, Game: ${player2.game}, Role: ${player2.role}\n\n`;
+            result += "3. ES6 Class:\n";
+            result += `   Name: ${player3.name}, Game: ${player3.game}, Role: ${player3.role}`;
+            
+            document.getElementById('objCreateResult').textContent = result;
+        });
+        
+        // Chapter 7: Accessing & Modifying Objects
+        document.getElementById('objAccessBtn').addEventListener('click', () => {
+            const player = { name: "Zubeyr", game: "JavaScript", role: "Developer" };
+            
+            // Accessing
+            const dotAccess = player.name;
+            const bracketAccess = player["game"];
+            
+            // Modifying
+            player.country = "Somalia";
+            player.role = "Senior Developer";
+            
+            // Adding method
+            player.introduce = function() {
+                return `Hi, I'm ${this.name} from ${this.country}`;
+            };
+            
+            let result = "Accessing & Modifying Objects:\n\n";
+            result += `Dot notation: ${dotAccess}\n`;
+            result += `Bracket notation: ${bracketAccess}\n`;
+            result += `After adding country: ${player.country}\n`;
+            result += `After modifying role: ${player.role}\n`;
+            result += `Method result: ${player.introduce()}`;
+            
+            document.getElementById('objAccessResult').textContent = result;
+        });
+        
+        // Chapter 7: Object Iteration
+        document.getElementById('objIterateBtn').addEventListener('click', () => {
+            const tournament = {
+                name: "The International",
+                game: "Dota 2",
+                year: 2026,
+                teams: 18
+            };
+            
+            // for...in
+            let forInResult = "";
+            for (let key in tournament) {
+                forInResult += `${key}: ${tournament[key]}\n`;
+            }
+            
+            // Object methods
+            const keys = Object.keys(tournament);
+            const values = Object.values(tournament);
+            const entries = Object.entries(tournament);
+            
+            let result = "Object Iteration & Methods:\n\n";
+            result += "for...in loop:\n" + forInResult + "\n";
+            result += "Object.keys(): [" + keys.join(", ") + "]\n";
+            result += "Object.values(): [" + values.join(", ") + "]\n";
+            result += "Object.entries():\n";
+            entries.forEach(entry => {
+                result += `  ["${entry[0]}", ${typeof entry[1] === 'string' ? `"${entry[1]}"` : entry[1]}]\n`;
+            });
+            
+            document.getElementById('objIterateResult').textContent = result;
+        });
+        
+        // Chapter 7: JSON Conversion
+        document.getElementById('jsonBtn').addEventListener('click', () => {
+            const player = { name: "Zubeyr", game: "JavaScript", country: "Somalia" };
+            
+            const jsonString = JSON.stringify(player);
+            const parsedPlayer = JSON.parse(jsonString);
+            const prettyJson = JSON.stringify(player, null, 2);
+            
+            let result = "JSON Conversion:\n\n";
+            result += "Original object:\n" + JSON.stringify(player, null, 2) + "\n\n";
+            result += "JSON string:\n" + jsonString + "\n\n";
+            result += "Parsed back to object:\n" + JSON.stringify(parsedPlayer, null, 2) + "\n\n";
+            result += "Pretty printed JSON:\n" + prettyJson;
+            
+            document.getElementById('jsonResult').textContent = result;
+        });
+        
+        // Chapter 8: DOM Selection (results in console)
+        document.getElementById('domSelectBtn').addEventListener('click', () => {
+            // These examples are for demonstration - results in console
+            console.log("DOM Selection Examples:");
+            console.log("Header element:", document.querySelector('header'));
+            console.log("Nav buttons:", document.querySelectorAll('.nav-btn'));
+            console.log("All buttons:", document.getElementsByTagName('button'));
+            
+            document.getElementById('domSelectResult').textContent = 
+                "DOM selection examples executed! Check browser console for results.";
+        });
+        
+        // Chapter 9: Events (results in console)
+        document.getElementById('eventBtn').addEventListener('click', () => {
+            // Simulate event examples
+            console.log("Event Examples:");
+            console.log("- Event listeners attached to elements");
+            console.log("- Form input events ready");
+            console.log("- Keyboard and mouse events ready");
+            console.log("- Event delegation configured");
+            console.log("- Window resize event ready");
+            
+            document.getElementById('eventResult').textContent = 
+                "Event examples configured! Interact with the page to see events in console.";
+        });
+        
+        // Run All Examples
+        document.getElementById('runAllBtn').addEventListener('click', () => {
+            // Trigger all examples
+            document.getElementById('objCreateBtn').click();
+            document.getElementById('objAccessBtn').click();
+            document.getElementById('objIterateBtn').click();
+            document.getElementById('jsonBtn').click();
+            document.getElementById('domSelectBtn').click();
+            document.getElementById('eventBtn').click();
+            
+            document.getElementById('runAllResult').textContent = 
+                "All JavaScript examples from Chapters 7-9 have been executed!\n\n" +
+                "Check the individual result boxes above and browser console for detailed outputs.";
+        });
+        
+        // Contact Form
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && message) {
+                document.getElementById('contactResult').style.display = 'block';
+                document.getElementById('contactResult').textContent = 
+                    `Thank you, ${name}! Your message has been sent.\n\n` +
+                    `"${message}"\n\n` +
+                    "We will reply to your email soon!";
+                
+                // Reset form
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('message').value = '';
+            } else {
+                document.getElementById('contactResult').style.display = 'block';
+                document.getElementById('contactResult').textContent = 
+                    "Please fill in all fields before submitting.";
+            }
+        });
+    </script>
+</body>
+</html>
